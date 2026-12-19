@@ -1,0 +1,218 @@
+{
+  "synthetic_fixture": true,
+  "took": 0,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 9,
+      "relation": "eq"
+    },
+    "hits": [
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0001",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0001",
+          "numeroProcesso": "SYNTHETIC-CASE-0001",
+          "nivelSigilo": 0,
+          "tribunal": "TJMG",
+          "classe": {
+            "codigo": 900001,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2024-01-01T00:00:00Z",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-01-02T13:00:00Z"
+            },
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-02-04T13:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0002",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0002",
+          "numeroProcesso": "SYNTHETIC-CASE-0002",
+          "nivelSigilo": 0,
+          "tribunal": "TJMG",
+          "classe": {
+            "codigo": 900002,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2024-02-10",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-02-29T23:30:00-03:00"
+            },
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-02-02T08:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0003",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0003",
+          "numeroProcesso": "SYNTHETIC-CASE-0003",
+          "nivelSigilo": 0,
+          "tribunal": "TRT3",
+          "classe": {
+            "codigo": 900001,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2025-03-01",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2025-03-03T12:00:00Z"
+            },
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2025-03-03T12:00:00Z"
+            },
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": null
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0004",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0004",
+          "numeroProcesso": "SYNTHETIC-CASE-0004",
+          "nivelSigilo": 0,
+          "tribunal": "TRF1",
+          "classe": {
+            "codigo": 900002,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2025-04-01",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2025-04-07T10:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0005",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0005",
+          "numeroProcesso": "SYNTHETIC-CASE-0005",
+          "nivelSigilo": 0,
+          "tribunal": null,
+          "classe": null,
+          "dataAjuizamento": "date-invalid",
+          "movimentos": null
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0006",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0006",
+          "numeroProcesso": "SYNTHETIC-CASE-0006",
+          "nivelSigilo": 0,
+          "tribunal": "TRT3",
+          "classe": {
+            "codigo": 900001,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2025-05-01",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2025-05-04T10:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0001",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0001",
+          "numeroProcesso": "SYNTHETIC-CASE-0001",
+          "nivelSigilo": 0,
+          "tribunal": "TJMG",
+          "classe": {
+            "codigo": 900001,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2024-01-01T00:00:00Z",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-01-02T13:00:00Z"
+            },
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2024-02-04T13:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "SYNTHETIC-RECORD-0006",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0006",
+          "numeroProcesso": "SYNTHETIC-CASE-0006",
+          "nivelSigilo": 0,
+          "tribunal": "TJMG",
+          "classe": {
+            "codigo": 900001,
+            "nome": "Classe sintética"
+          },
+          "dataAjuizamento": "2025-05-01",
+          "movimentos": [
+            {
+              "codigo": 900003,
+              "nome": "Movimento sintético",
+              "dataHora": "2025-05-04T10:00:00Z"
+            }
+          ]
+        }
+      },
+      {
+        "_index": "synthetic-datajud-fixture",
+        "_id": "INVALID-SYNTHETIC",
+        "_source": {
+          "id": "SYNTHETIC-RECORD-0005",
+          "numeroProcesso": "SYNTHETIC-CASE-0005",
+          "nivelSigilo": 0,
+          "tribunal": null,
+          "classe": null,
+          "dataAjuizamento": "date-invalid",
+          "movimentos": null
+        }
+      }
+    ]
+  }
+}
