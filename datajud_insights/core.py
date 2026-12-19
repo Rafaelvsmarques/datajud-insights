@@ -105,7 +105,7 @@ def analyze(data, digest):
         "invalid_movement_items": 0, "duplicate_movement_items": 0,
         "unknown_movement_month": 0, "accepted_movements": 0,
     })
-    # Group, then discard every ambiguous ID rather than count an arbitrary winner.
+    # Agrupe por ID e descarte os ambíguos, sem escolher arbitrariamente um registro.
     groups = {}
     for hit in hits:
         if not is_synthetic(hit):
@@ -128,7 +128,7 @@ def analyze(data, digest):
             tribunal = UNKNOWN
             quality["unknown_tribunal"] += 1
         clazz = source.get("classe")
-        # Deliberately aggregate codes in project-defined demo range; labels are not exported.
+        # Agregue códigos na faixa fictícia definida pelo projeto; os rótulos não são exportados.
         code = clazz.get("codigo") if isinstance(clazz, dict) and not set(clazz) - {"codigo", "nome"} else None
         if type(code) is not int or not 900000 <= code <= 999999:
             class_code = UNKNOWN
@@ -152,7 +152,7 @@ def analyze(data, digest):
             continue
         seen_movements = set()
         for movement in movements:
-            # Only three documented fields in this subset. Never output source values.
+            # Este subconjunto admite apenas três campos documentados; não exponha valores da origem.
             if not isinstance(movement, dict) or set(movement) - {"codigo", "nome", "dataHora"}:
                 quality["invalid_movement_items"] += 1
                 continue

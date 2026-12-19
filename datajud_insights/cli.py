@@ -91,7 +91,7 @@ def main():
         export(report, args.output, args.force)
         print(f"Generated {len(FILES)} synthetic reports. Accepted records: {report['quality']['accepted_unique_records']}.")
     except (InputError, OSError) as exc:
-        # Validation errors are generic; never echo payload values.
+        # Erros de validação são genéricos e não reproduzem valores recebidos.
         message = str(exc) if isinstance(exc, InputError) else "Unable to read or write local report files."
         print(message, file=sys.stderr)
         raise SystemExit(2)
