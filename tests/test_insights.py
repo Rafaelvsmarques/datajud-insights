@@ -51,6 +51,12 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(parsed_date("2024-03-01T02:00:00"))
         self.assertIsNone(parsed_date(2024))
 
+    def test_invalid_timezone_components_are_unknown(self):
+        for stamp in ("2024-01-01T00:00:00+00:99", "2024-01-01T00:00:00-0365",
+                      "2024-01-01T00:00:00+01:00:60"):
+            with self.subTest(stamp=stamp):
+                self.assertIsNone(parsed_date(stamp))
+
     def test_missing_marker_or_envelope(self):
         for data in ({}, {"synthetic_fixture": True}, {"synthetic_fixture": False,"hits":{"hits":[]}}):
             with self.subTest(data=data), self.assertRaises(InputError):
@@ -125,6 +131,16 @@ class ExportTests(unittest.TestCase):
                 path.write_bytes(body)
                 with self.subTest(size=len(body)), self.assertRaises(InputError):
                     load_fixture(path)
+
+    def test_json_numeric_overflow_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "fixture.json"
+            path.write_text('{"number": 1e999}')
+            with self.assertRaises(InputError):
+                load_fixture(path)
+            path.write_text('{"number": ' + '9' * 5000 + '}')
+            with self.assertRaises(InputError):
+                load_fixture(path)
 
     def test_cli_subprocess(self):
         with tempfile.TemporaryDirectory() as temp:

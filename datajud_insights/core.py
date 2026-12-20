@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -36,14 +37,25 @@ def _nonfinite(_value):
     raise InputError("Non-finite JSON number.")
 
 
+def _finite_float(value):
+    # JSON com expoente muito grande pode virar infinito sem passar por parse_constant.
+    number = float(value)
+    if not math.isfinite(number):
+        return _nonfinite(value)
+    return number
+
+
 def load_fixture(path):
     with Path(path).open("rb") as file:
         raw = file.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise InputError("Fixture exceeds the 2 MiB limit.")
     try:
-        data = json.loads(raw, object_pairs_hook=_pairs, parse_constant=_nonfinite)
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        data = json.loads(raw, object_pairs_hook=_pairs, parse_constant=_nonfinite,
+                          parse_float=_finite_float)
+    except InputError:
+        raise
+    except (UnicodeError, ValueError, RecursionError) as exc:
         raise InputError("Invalid fixture JSON.") from exc
     return data, hashlib.sha256(raw).hexdigest()
 
@@ -60,6 +72,14 @@ def parsed_date(value):
             return date.fromisoformat(value)
         if "T" not in value:
             return None
+        # datetime permite normalizar minutos/segundos inválidos do offset;
+        # rejeite-os antes de converter para UTC e atribuir o mês do evento.
+        offset = re.search(r"[+-]([0-9]{2})(?::?([0-9]{2}))?(?::?([0-9]{2})(?:[.,][0-9]+)?)?$",
+                           value.split("T", 1)[1])
+        if offset:
+            hours, minutes, seconds = (int(part or 0) for part in offset.groups())
+            if hours > 23 or minutes > 59 or seconds > 59:
+                return None
         instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if instant.tzinfo is None:
             return None
